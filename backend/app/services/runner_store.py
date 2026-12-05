@@ -73,7 +73,17 @@ class RunnerStore:
         try:
             raw = self.path.read_text(encoding="utf-8")
             data = json.loads(raw)
-            configs = data if isinstance(data, list) else []
+            if isinstance(data, list):
+                configs = data
+            elif isinstance(data, dict):
+                # Accept the exported/wrapped form ({"configs": [...]})
+                # as well as a bare list, so a bundled or hand-edited file
+                # still loads its entries instead of being silently dropped.
+                configs = data.get("configs", [])
+                if not isinstance(configs, list):
+                    configs = []
+            else:
+                configs = []
         except (OSError, json.JSONDecodeError):
             # Missing or corrupt file: start from an empty list. The next
             # successful mutation will rewrite the file.

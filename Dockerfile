@@ -44,6 +44,7 @@ COPY backend/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/ ./
+RUN mkdir -p /opt/strixper-defaults && cp /app/backend/data/llm_runner_configs.json /opt/strixper-defaults/llm_runner_configs.json
 COPY --from=frontend-build /build/frontend/dist /app/frontend/dist
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh

@@ -812,6 +812,63 @@
       ],
       "created_at": "2026-11-08T12:57:10Z",
       "updated_at": "2026-11-08T13:54:13Z"
+    },
+    {
+      "id": "gufoqwen40001",
+      "name": "GUFO-Qwen4-35B-A3B",
+      "kind": "docker",
+      "docker_command": "docker run --rm -it --name {container_name} \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  --device /dev/accel/accel0 \\\n  --group-add 44 \\\n  --group-add 990 \\\n  --security-opt seccomp=unconfined \\\n  --ulimit memlock=-1 \\\n  --ulimit nofile=1048576 \\\n  -e LD_LIBRARY_PATH=/nix/store/al4qwi7jfyrdkyb25xsri8b00b1agj1r-clr-10.1/lib \\\n  -p {bind}:{port}:{port} \\\n  -v {models}/gufo:/home/gufo/.local/share/gufo/models \\\n  {image} \\\n  gufo serve --host 0.0.0.0 --port {port} llm \\\n    --model {model} \\\n    --speculative {speculative} \\\n    --sessions {sessions} \\\n    --context {ctx} \\\n    --metrics",
+      "base_url": null,
+      "description": "Run GUFO LLM server with Qwen4 35B-A3B (MTP speculative decoding) on Strix Halo (GGUF/ROCm + NPU accel). Models are mounted at /home/gufo/.local/share/gufo/models inside the container.",
+      "parameters": [
+        {
+          "name": "models",
+          "label": "Models root directory (host)",
+          "value": "/home/briggen/Dev/.aitoolbox/models"
+        },
+        {
+          "name": "port",
+          "label": "API port",
+          "value": "18080"
+        },
+        {
+          "name": "bind",
+          "label": "Expose on address",
+          "value": "0.0.0.0"
+        },
+        {
+          "name": "image",
+          "label": "Docker image",
+          "value": "ghcr.io/gufo-org/toolboxes/gufo-runtime:0.40.0"
+        },
+        {
+          "name": "model",
+          "label": "Model identifier",
+          "value": "qwen4-35b-a3b-q4"
+        },
+        {
+          "name": "speculative",
+          "label": "Speculative decoding mode",
+          "value": "mtp"
+        },
+        {
+          "name": "sessions",
+          "label": "Sessions",
+          "value": "1"
+        },
+        {
+          "name": "ctx",
+          "label": "Context length",
+          "value": "262144"
+        },
+        {
+          "name": "container_name",
+          "label": "Container name",
+          "value": "gufo-cockpit-server-qwen4-35b"
+        }
+      ],
+      "created_at": "2026-12-04T20:20:29Z",
+      "updated_at": "2026-12-05T14:11:59Z"
     }
   ]
 }
