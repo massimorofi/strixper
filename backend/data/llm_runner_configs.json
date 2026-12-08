@@ -874,7 +874,7 @@
       "id": "qwen435ba3bhalogenv2",
       "name": "Qwen4-35B-A3B-Halogen-v2",
       "kind": "docker",
-      "docker_command": "docker run --rm --name {container_name} \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  --group-add video \\\n  --group-add render \\\n  --ipc=host \\\n  --ulimit memlock=-1:-1 \\\n  -p {bind}:{port}:{port} \\\n  -e HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn \\\n  -e HALOGEN_VISION_TOWER=1 \\\n  -v {models}:/models:ro \\\n  -v {models}/tokenizer:/tokenizer:ro \\\n  {image}",
+      "docker_command": "docker run --rm --name {container_name} \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  --group-add 44 \\\n  --group-add 990 \\\n  --ipc=host \\\n  --ulimit memlock=-1:-1 \\\n  -p {bind}:{port}:{port} \\\n  -e HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn \\\n  -e HALOGEN_VISION_TOWER=1 \\\n  -v {models}:/models:ro \\\n  -v {models}/tokenizer:/tokenizer:ro \\\n  {image}",
       "base_url": null,
       "description": "Serve Halogen flash server for Qwen4 35B-A3B HT4 on Strix Halo. Mounts checkpoint and tokenizer from the configured models directory.",
       "parameters": [
