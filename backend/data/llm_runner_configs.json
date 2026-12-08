@@ -869,6 +869,43 @@
       ],
       "created_at": "2026-12-04T20:20:29Z",
       "updated_at": "2026-12-05T14:11:59Z"
+    },
+    {
+      "id": "qwen435ba3bhalogenv2",
+      "name": "Qwen4-35B-A3B-Halogen-v2",
+      "kind": "docker",
+      "docker_command": "docker run --rm --name {container_name} \\\n  --device /dev/kfd \\\n  --device /dev/dri \\\n  --group-add video \\\n  --group-add render \\\n  --ipc=host \\\n  --ulimit memlock=-1:-1 \\\n  -p {bind}:{port}:{port} \\\n  -e HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn \\\n  -e HALOGEN_VISION_TOWER=1 \\\n  -v {models}:/models:ro \\\n  -v {models}/tokenizer:/tokenizer:ro \\\n  {image}",
+      "base_url": null,
+      "description": "Serve Halogen flash server for Qwen4 35B-A3B HT4 on Strix Halo. Mounts checkpoint and tokenizer from the configured models directory.",
+      "parameters": [
+        {
+          "name": "container_name",
+          "label": "Container name",
+          "value": "halogen-qwen4-35b-a3b-v2"
+        },
+        {
+          "name": "models",
+          "label": "Model directory",
+          "value": "/home/briggen/Dev/.aitoolbox/models/halogen/halogen-models-qwen4"
+        },
+        {
+          "name": "port",
+          "label": "API port",
+          "value": "8731"
+        },
+        {
+          "name": "bind",
+          "label": "Expose on address",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "image",
+          "label": "Docker image",
+          "value": "ghcr.io/peonist-ai/halogen-flash-server:0.22.4"
+        }
+      ],
+      "created_at": "2026-12-08T10:26:19Z",
+      "updated_at": "2026-12-08T10:26:19Z"
     }
   ]
 }
